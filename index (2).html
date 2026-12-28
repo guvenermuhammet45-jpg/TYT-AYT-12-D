@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TYT & AYT Sayısal Hikaye Kampı - Birleşik v7.0</title>
+<style>
+  :root {
+    --bg: #070d19;
+    --card: #111c33;
+    --card-2: #0a1222;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #22c55e;
+    --gold: #facc15;
+    --purple: #a855f7;
+    --pink: #ec4899;
+    --rest: #14b8a6;
+    --border: #233554;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 72px;
+  }
+  header {
+    background: rgba(5, 10, 20, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 25;
+  }
+  .top-bar {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  h1 { font-size: 1.12rem; margin: 0; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .gold { color: var(--gold); }
+  .xp { color: var(--accent); }
+  .btn {
+    background: var(--accent);
+    color: #020617;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.84rem;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-secondary {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-designer {
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    color: #fff;
+  }
+  .btn-success {
+    background: var(--accent-2);
+    color: #020617;
+  }
+  .btn-danger {
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+  }
+  input, select, textarea {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 0.85rem;
+    font-family: inherit;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: 1px solid var(--accent);
+    border-color: var(--accent);
+  }
+  .big-track-switch {
+    max-width: 1400px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 680px) {
+    .big-track-switch { grid-template-columns: 1fr; }
+  }
+  .big-tab {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .big-tab.active {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(34, 197, 94, 0.1));
+  }
+  .big-tab-title { font-size: 1.08rem; font-weight: 800; }
+  .big-tab-sub { font-size: 0.82rem; color: var(--muted); }
+  .layout {
+    max-width: 1400px;
+    margin: 18px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 265px 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 940px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  .sidebar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    height: fit-content;
+    position: sticky;
+    top: 78px;
+  }
+  .nav-btn {
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .nav-btn.active {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: 2.15fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 1080px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .sub-panel {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+  }
+  .var-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+  }
+  .var-row input {
+    width: 78px;
+    padding: 4px 6px;
+    text-align: right;
+  }
+  .goal-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(168, 85, 247, 0.15));
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .analysis-box {
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 0.86rem;
+  }
+  .msu-box {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(20, 184, 166, 0.12));
+    border: 1px solid var(--rest);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .goal-badge {
+    font-size: 2.1rem;
+    line-height: 1;
+  }
+  .gift-fun-box {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.14), rgba(250, 204, 21, 0.12));
+    border: 1px solid var(--pink);
+    border-radius: 12px;
+    padding: 13px 14px;
+    margin-top: 12px;
+  }
+  .story-box {
+    background: linear-gradient(135deg, #0f294a, #1e1b4b);
+    border: 1px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0 14px;
+  }
+  .story-box.rest-mode {
+    background: linear-gradient(135deg, #064e3b, #0f172a);
+    border-color: var(--rest);
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 640px) {
+    .kpi-strip { grid-template-columns: 1fr; }
+  }
+  .kpi-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .kpi-val { font-size: 1.05rem; font-weight: 800; color: var(--accent); }
+  .progress-wrap {
+    background: var(--card-2);
+    border-radius: 999px;
+    height: 14px;
+    overflow: hidden;
+    margin: 10px 0 6px;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+  .sched-list { list-style: none; padding: 0; margin: 10px 0; }
+  .sched-item {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: grid;
+    grid-template-columns: auto auto 1fr 110px auto;
+    gap: 8px;
+    align-items: center;
+  }
+  @media (max-width: 860px) {
+    .sched-item { grid-template-columns: 1fr; }
+  }
+  .sched-item.done-slot {
+    opacity: 0.72;
+    border-color: rgba(34, 197, 94, 0.45);
+  }
+  .time-pair {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .time-pair input {
+    width: 102px;
+    padding: 5px 6px;
+    font-size: 0.8rem;
+  }
+  .bonus-box {
+    background: rgba(168, 85, 247, 0.13);
+    border: 1px dashed var(--purple);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 12px;
+  }
+  .shop-cat-badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  .shop-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .day-btn {
+    padding: 7px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.78rem;
+  }
+  .day-btn.rest-day { border-style: dashed; border-color: var(--rest); color: #5eead4; }
+  .day-btn.done { background: rgba(34, 197, 94, 0.22); border-color: var(--accent-2); color: #86efac; }
+  .day-btn.active { outline: 2px solid var(--accent); }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .sticker-card {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .sticker-card.pinned {
+    border-color: var(--gold);
+    background: rgba(250, 204, 21, 0.08);
+  }
+  .meme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .meme-card {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .hidden { display: none !important; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .formula-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.87rem;
+  }
+  .formula-table th, .formula-table td {
+    border: 1px solid var(--border);
+    padding: 8px 11px;
+    text-align: left;
+  }
+  .formula-table th {
+    background: var(--card-2);
+    color: var(--accent);
+  }
+  .formula-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: rgba(56, 189, 248, 0.12);
+    color: #7dd3fc;
+    padding: 3px 7px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  .timer-display {
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    text-align: center;
+    margin: 6px 0 10px;
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 60;
+    padding: 16px;
+  }
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    max-width: 550px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+    text-align: left;
+  }
+  .form-group label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  #confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<header>
+  <div class="top-bar">
+    <h1>🚀 TYT & AYT Sayısal Hikaye Kampı (Birleşik v7.0)</h1>
+    <div class="stats">
+      <span class="pill" id="profilePill">👤 Profil</span>
+      <span class="pill">Gün: <span id="stepStat">0 / 90</span></span>
+      <span class="pill xp">Lv.<span id="levelStat">1</span> (<span id="xpStat">0</span> XP)</span>
+      <span class="pill gold">🪙 <span id="goldStat">0</span></span>
+      <button class="btn btn-secondary" id="editProfileBtn">Profil & Analiz</button>
+      <button class="btn btn-secondary" id="soundToggle">🔊 Ses: Açık</button>
+      <button class="btn btn-designer" id="openDesignerBtn">👨‍💻 Sayfayı Tasarlayan</button>
+      <button class="btn btn-secondary" id="resetBtn">Sıfırla</button>
+    </div>
+  </div>
+</header>
+
+<!-- İKİ BÜYÜK SEKME: TYT ve AYT -->
+<div class="big-track-switch">
+  <button class="big-tab" id="trackTytBtn">
+    <div>
+      <div class="big-tab-title">📘 TYT Sayısal Kampı</div>
+      <div class="big-tab-sub">Temel Matematik + Fen Bilimleri + Saatlik Plan + Hediye Eğlence</div>
+    </div>
+    <span class="pill" id="tytBadgeCount">0/90</span>
+  </button>
+  <button class="big-tab active" id="trackAytBtn">
+    <div>
+      <div class="big-tab-title">📕 AYT Sayısal Kampı</div>
+      <div class="big-tab-sub">AYT Matematik + Fizik + Kimya + Biyoloji + MSÜ + Formüller</div>
+    </div>
+    <span class="pill" id="aytBadgeCount">0/90</span>
+  </button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="muted" style="margin-bottom:8px; font-weight:700;">KAMP MENÜSÜ</div>
+    <button class="nav-btn active" id="tabGameBtn">📖 Hikaye & Saatlik Plan</button>
+    <button class="nav-btn" id="tabFunBtn">✨ Stickerlar & Mimler</button>
+    <button class="nav-btn" id="tabFormulasBtn">📐 Sayısal Formüller</button>
+    <button class="nav-btn" id="tabBackupBtn">💾 Yedek & Değişkenler</button>
+
+    <div class="sub-panel">
+      <div style="font-weight:700; font-size:0.86rem; margin-bottom:8px;">🎛️ Kamp Değişkenleri</div>
+      <div class="var-row">
+        <span>Hedef Günlük Saat:</span>
+        <input type="number" id="varDailyHours" step="0.5" min="1" max="16">
+      </div>
+      <div class="var-row">
+        <span>Hedef Günlük Soru:</span>
+        <input type="number" id="varDailyQuestions" step="10" min="0" max="500">
+      </div>
+      <div class="var-row">
+        <span>Pomodoro (Dk):</span>
+        <input type="number" id="varPomoMins" step="5" min="5" max="120">
+      </div>
+      <button class="btn btn-secondary" id="toggleRestBtn" style="width:100%; margin-top:4px; margin-bottom:6px;">Dinlenme Günü Aç/Kapat</button>
+      <button class="btn btn-secondary" id="addSlotBtn" style="width:100%;">+ Yeni Saat Dilimi Ekle</button>
+    </div>
+
+    <div class="sub-panel">
+      <div style="font-weight:700; font-size:0.86rem;">⏱️ Odak Zamanlayıcı</div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn" id="timerStartBtn" style="flex:1;">Başlat</button>
+        <button class="btn btn-secondary" id="timerPauseBtn" style="flex:1;">Duraklat</button>
+        <button class="btn btn-secondary" id="timerResetBtn">↺</button>
+      </div>
+    </div>
+  </aside>
+
+  <div>
+    <!-- ANA OYUN & PLAN EKRANI -->
+    <div id="gameSection" class="main-grid">
+      <section>
+        <div class="card">
+          <div class="goal-banner">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="goal-badge" id="goalCareerIcon">🩺</div>
+              <div>
+                <div style="font-weight:800; font-size:0.98rem;" id="goalCareerText">Hedef Mesleğin: Tıp Doktoru</div>
+                <div class="muted" style="font-size:0.84rem;" id="goalUniText">Hedef Üniversiten: Belirlenmedi</div>
+              </div>
+            </div>
+            <div class="pill" id="goalFinalBadge">🏁 90. Adım: 🩺</div>
+          </div>
+
+          <div class="analysis-box" id="profileAnalysisBox">
+            <strong>📊 Kişisel Çalışma Analizi:</strong> Hedeflerine göre düzenli soru ve tekrar ritmi öneriliyor.
+          </div>
+
+          <!-- AYRI MSÜ & HAVA HARP OKULU TERCIH BÖLÜMÜ -->
+          <div class="msu-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+              <div>
+                <strong>✈️ MSÜ / Hava Harp Okulu Tercih Hedef Bölümü</strong>
+                <div class="muted" style="font-size:0.8rem;">MSÜ'yü hedefliyorsan buradan okul/branş hedefini ayırabilir ve 90. adım simgesine yansıtabilirsin.</div>
+              </div>
+              <span class="pill" id="msuStatusPill">MSÜ Hedefi: Pasif</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <select id="msuGoalSelect" style="flex:1; min-width:210px;">
+                <option value="">MSÜ Tercih Hedefi Seçme (Sadece Üniversite)</option>
+                <option value="MSÜ — Hava Harp Okulu">✈️ MSÜ — Hava Harp Okulu</option>
+                <option value="MSÜ — Kara Harp Okulu">🪖 MSÜ — Kara Harp Okulu</option>
+                <option value="MSÜ — Deniz Harp Okulu">⚓ MSÜ — Deniz Harp Okulu</option>
+                <option value="MSÜ — Astsubay MYO">🎖️ MSÜ — Astsubay Meslek Yüksekokulu</option>
+              </select>
+              <button class="btn btn-secondary" id="applyMsuBtn">MSÜ Hedefini Uygula</button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div>
+              <h2 id="dayTitle" style="margin:0;">Gün 1 — Pazartesi</h2>
+              <div class="muted" id="dayBadge">Çalışma Günü</div>
+            </div>
+            <div>
+              <button class="btn btn-secondary" id="prevDay">◀ Önceki</button>
+              <button class="btn btn-secondary" id="nextDay">Sonraki ▶</button>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+          <div class="muted" id="progressText">Hedefine Kalan Gün: 90</div>
+
+          <div class="kpi-strip" style="margin-top:12px;">
+            <div class="kpi-box">
+              <div class="muted" style="font-size:0.78rem;">Günlük Hedef Süre</div>
+              <div class="kpi-val" id="kpiHours">7.5 Saat</div>
+            </div>
+            <div class="kpi-box">
+              <div class="muted" style="font-size:0.78rem;">Günlük Hedef Soru</div>
+              <div class="kpi-val" id="kpiQuestions">125 Soru</div>
+            </div>
+            <div class="kpi-box">
+              <div class="muted" style="font-size:0.78rem;">Tamamlanan Dilim</div>
+              <div class="kpi-val" id="kpiSlots">0 / 5</div>
+            </div>
+          </div>
+
+          <div class="story-box" id="storyBox">
+            <strong id="stageName">Bölüm 1</strong>
+            <p id="storyText" style="margin:6px 0 0;"></p>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin:14px 0 6px;">
+            <h3 style="margin:0;">⏰ Saatlik Çalışma & Konu Planı (Tam Düzenlenebilir)</h3>
+            <span class="muted" style="font-size:0.8rem;">Saat, konu, hedef ve onay kutularını değiştirebilirsin</span>
+          </div>
+          <ul class="sched-list" id="scheduleList"></ul>
+
+          <!-- HER GÜNÜN SONUNDA 1 SAATLİK HEDİYE EĞLENCE BÖLÜMÜ -->
+          <div class="gift-fun-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+              <div>
+                <strong>🎁 Günün Sonu: 1 Saatlik Hediye Eğlence (İstediğini Yap)</strong>
+                <div class="muted" style="font-size:0.82rem;">Günün çalışma dilimleri bittiğinde 1 saat tamamen sana ait!</div>
+              </div>
+              <span class="pill" id="eveningTimeBadge">19:30 - 20:30 (1 Saat)</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <input type="time" id="eveningStartInput" value="19:30">
+              <span>-</span>
+              <input type="time" id="eveningEndInput" value="20:30">
+              <input type="text" id="eveningFunInput" placeholder="Bu 1 saatte ne yapmak istersin? (Oyun, dizi, çizim, müzik...)" style="flex:1; min-width:200px;">
+              <button class="btn" id="eveningDoneBtn">1 Saat Eğlenceyi İşaretle</button>
+            </div>
+          </div>
+
+          <div class="bonus-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div>
+                <strong>✨ Bonus Görev:</strong> <span id="bonusText"></span>
+                <div class="muted" id="bonusReward"></div>
+              </div>
+              <button class="btn" id="claimBonusBtn">Bonusu Al</button>
+            </div>
+          </div>
+
+          <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="muted" id="totalSummaryText"></span>
+            <button class="btn btn-success" id="completeDayBtn">Günü Tamamla (+1 Adım)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px;">🗺️ 90 Günlük Yol Haritası</h3>
+          <div class="muted" id="mapLegendText">Yeşil: Tamamlandı • Kesikli çerçeve: Dinlenme Günü • 90. Adım: Hedef Simgesi</div>
+          <div class="day-grid" id="dayGrid"></div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin:0 0 8px;">🛒 Ödül Mağazası</h3>
+          <div class="muted" style="margin-bottom:8px;">Ödül seç, satın al veya kendi kategorine yeni ödül ekle.</div>
+          <div class="filter-bar" id="shopCategoryFilter"></div>
+          <div id="shopList"></div>
+
+          <div class="sub-panel">
+            <div style="font-weight:700; font-size:0.84rem; margin-bottom:6px;">+ Kendi Kategorine Ödül Ekle</div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <select id="newShopCategory">
+                <option value="Mola & Dinlenme">Mola & Dinlenme</option>
+                <option value="Eğlence & Oyun">Eğlence & Oyun</option>
+                <option value="Sosyal & Dışarı">Sosyal & Dışarı</option>
+                <option value="Çalışma Desteği">Çalışma Desteği</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="newShopName" placeholder="Ödül adı..." style="flex:1;">
+              <input type="number" id="newShopCost" placeholder="Altın" style="width:72px;" min="5" max="999">
+              <button class="btn btn-secondary" id="addShopBtn">+</button>
+            </div>
+          </div>
+
+          <h4 style="margin:14px 0 6px;">🎒 Satın Alınan Ödüller</h4>
+          <div id="inventoryList" class="muted">Henüz ödül alınmadı.</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- STICKERLAR & MİMLER EKRANI -->
+    <div id="funSection" class="hidden">
+      <div class="card">
+        <h2 style="margin:0 0 6px;">✨ Sticker Koleksiyonu & Sayısal Mimler</h2>
+        <div class="muted" style="margin-bottom:12px;">
+          Farklı stickerları seçip sabitleyebilir, yeni sticker ekleyebilir ve sayısal kamp mimlerine göz atabilirsin.
+        </div>
+
+        <h3 style="margin:12px 0 6px;">🏷️ Stickerlar</h3>
+        <div class="sticker-grid" id="stickerGrid"></div>
+
+        <div class="sub-panel" style="margin-top:12px;">
+          <div style="font-weight:700; font-size:0.86rem; margin-bottom:8px;">+ Yeni Sticker Ekle</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input type="text" id="newStickerEmoji" placeholder="Emoji (Örn: 🌟)" style="width:95px;">
+            <input type="text" id="newStickerLabel" placeholder="Sticker adı (Örn: İntegral Ustası)" style="flex:1; min-width:180px;">
+            <button class="btn" id="addStickerBtn">Sticker Ekle</button>
+          </div>
+        </div>
+
+        <h3 style="margin:20px 0 6px;">😂 Sayısal Kamp Mimleri (Memes)</h3>
+        <div class="meme-grid" id="memeGrid"></div>
+      </div>
+    </div>
+
+    <!-- DETAYLI FORMÜLLER BÖLÜMÜ -->
+    <div id="formulasSection" class="hidden">
+      <div class="card">
+        <h2 style="margin:0 0 6px;">📐 Detaylı Sayısal Formüller Rehberi</h2>
+        <div class="muted" style="margin-bottom:12px;">Matematik, Fizik, Kimya ve Biyoloji için genişletilmiş formül/kural listesi ve yeni formül ekleme alanı.</div>
+        <div class="filter-bar">
+          <button class="btn" id="fAll" onclick="renderFormulas('all')">Tümü</button>
+          <button class="btn btn-secondary" id="fMat" onclick="renderFormulas('matematik')">📐 Matematik</button>
+          <button class="btn btn-secondary" id="fFiz" onclick="renderFormulas('fizik')">⚛️ Fizik</button>
+          <button class="btn btn-secondary" id="fKim" onclick="renderFormulas('kimya')">🧪 Kimya</button>
+          <button class="btn btn-secondary" id="fBio" onclick="renderFormulas('biyoloji')">🧬 Biyoloji</button>
+        </div>
+
+        <div class="sub-panel" style="margin-bottom:14px;">
+          <div style="font-weight:700; font-size:0.88rem; margin-bottom:8px;">+ Yeni Formül / Kural Satırı Ekle</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <select id="newFormulaSubject">
+              <option value="matematik">Matematik</option>
+              <option value="fizik">Fizik</option>
+              <option value="kimya">Kimya</option>
+              <option value="biyoloji">Biyoloji</option>
+            </select>
+            <input type="text" id="newFormulaTopic" placeholder="Konu (Örn: Türev)">
+            <input type="text" id="newFormulaSub" placeholder="Alt Konu (Örn: Zincir Kuralı)">
+            <input type="text" id="newFormulaCode" placeholder="Formül (Örn: dy/dx = dy/du · du/dx)">
+            <button class="btn" id="addFormulaBtn">Ekle</button>
+          </div>
+        </div>
+
+        <div id="formulasContainer"></div>
+      </div>
+    </div>
+
+    <!-- YEDEK & DEĞİŞKENLER EKRANI -->
+    <div id="backupSection" class="hidden">
+      <div class="card">
+        <h2 style="margin:0 0 6px;">💾 Veri Yedekleme & İçe Aktarma</h2>
+        <div class="muted" style="margin-bottom:12px;">
+          Profilini, TYT ve AYT günlük planlarını, puanlarını, ödüllerini ve formüllerini JSON olarak dışa aktarabilir veya geri yükleyebilirsin.
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn" id="exportJsonBtn">Dışa Aktar (JSON)</button>
+          <button class="btn btn-success" id="importJsonBtn">Metinden Geri Yükle</button>
+        </div>
+        <textarea id="jsonBox" rows="10" style="width:100%;" placeholder="JSON yedeği burada görünür veya yapıştırıp geri yükleyebilirsin..."></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- İLK GİRİŞ ANALİZ, PROFİL & HEDEF MODALI -->
+<div id="profileModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h2 style="margin:0 0 6px; color:var(--accent);">🧠 Seni Analiz Edelim & Hedefini Seçelim</h2>
+    <p class="muted" style="margin:0 0 16px;">Cinsiyetini, yaşını, ne olacağını (veya MSÜ hedefini) ve hedef üniversiteni gir.</p>
+
+    <div class="form-group">
+      <label>Cinsiyetin nedir?</label>
+      <select id="profGender">
+        <option value="Kadın">Kadın</option>
+        <option value="Erkek">Erkek</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Yaşın kaç?</label>
+      <input type="number" id="profAge" min="12" max="45" placeholder="Örn: 17">
+    </div>
+
+    <div class="form-group">
+      <label>Ne olacaksın? (Tüm Bölümler & MSÜ)</label>
+      <select id="profCareer"></select>
+    </div>
+
+    <div class="form-group">
+      <label>Hedefindeki üniversite ne?</label>
+      <input type="text" id="profUni" list="uniSuggestions" placeholder="Örn: ODTÜ, İTÜ, Hacettepe, Boğaziçi...">
+      <datalist id="uniSuggestions">
+        <option value="Orta Doğu Teknik Üniversitesi (ODTÜ)">
+        <option value="İstanbul Teknik Üniversitesi (İTÜ)">
+        <option value="Boğaziçi Üniversitesi">
+        <option value="Hacettepe Üniversitesi">
+        <option value="İstanbul Üniversitesi">
+        <option value="İstanbul Üniversitesi-Cerrahpaşa">
+        <option value="Ankara Üniversitesi">
+        <option value="Yıldız Teknik Üniversitesi (YTÜ)">
+        <option value="Ege Üniversitesi">
+        <option value="Dokuz Eylül Üniversitesi">
+        <option value="Akdeniz Üniversitesi">
+        <option value="Mersin Üniversitesi">
+        <option value="Gazi Üniversitesi">
+        <option value="Karadeniz Teknik Üniversitesi (KTÜ)">
+        <option value="MSÜ Hava Harp Okulu">
+      </datalist>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+      <button class="btn btn-success" id="saveProfileBtn" style="width:100%; padding:10px;">Analizi Oluştur ve Başla</button>
+    </div>
+  </div>
+</div>
+
+<!-- SAYFAYI TASARLAYAN MODAL -->
+<div id="designerModal" class="modal-backdrop hidden">
+  <div class="modal" style="text-align:center;">
+    <div style="font-size:2.4rem; margin-bottom:6px;">👨‍💻</div>
+    <h2 style="margin:0 0 10px; color:var(--accent);">Sayfayı Tasarlayan</h2>
+    <p style="font-size:1.12rem; font-weight:700; margin:6px 0;">Muhammed Güvener</p>
+    <p class="muted" style="font-size:0.98rem; margin:6px 0 18px;">
+      12-D sınıfı 1535 numaralı öğrenci tarafından Gemini yardımıyla tasarlandı.
+    </p>
+    <button class="btn" id="closeDesignerBtn">Kapat</button>
+  </div>
+</div>
+
+<script>
+const TOTAL_DAYS = 90;
+const WEEKDAYS = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+
+const CAREERS = [
+  { id: "msu_hho", name: "MSÜ — Hava Harp Okulu", icon: "✈️" },
+  { id: "msu_kho", name: "MSÜ — Kara Harp Okulu", icon: "🪖" },
+  { id: "msu_dho", name: "MSÜ — Deniz Harp Okulu", icon: "⚓" },
+  { id: "doktor", name: "Tıp Doktoru", icon: "🩺" },
+  { id: "dis", name: "Diş Hekimi", icon: "🦷" },
+  { id: "eczaci", name: "Eczacı", icon: "💊" },
+  { id: "veteriner", name: "Veteriner Hekim", icon: "🐾" },
+  { id: "hemsire", name: "Hemşirelik", icon: "🏥" },
+  { id: "fizyoterapi", name: "Fizyoterapi ve Rehabilitasyon", icon: "🤸" },
+  { id: "beslenme", name: "Beslenme ve Diyetetik", icon: "🥗" },
+  { id: "yazilim", name: "Bilgisayar / Yazılım Mühendisi", icon: "💻" },
+  { id: "elektrik", name: "Elektrik-Elektronik Mühendisi", icon: "⚡" },
+  { id: "makine", name: "Makine Mühendisi", icon: "⚙️" },
+  { id: "endustri", name: "Endüstri Mühendisi", icon: "📊" },
+  { id: "insaat", name: "İnşaat Mühendisi", icon: "🏗️" },
+  { id: "havacilik", name: "Uçak / Uzay Mühendisi", icon: "🚀" },
+  { id: "gida_muh", name: "Gıda Mühendisliği", icon: "🌾" },
+  { id: "gida_tek", name: "Gıda Teknolojisi", icon: "🔬" },
+  { id: "deniz_ulastirma", name: "Deniz Ulaştırma İşletme Mühendisliği", icon: "🚢" },
+  { id: "gemi_mak", name: "Gemi Makineleri İşletme Mühendisliği", icon: "⚓" },
+  { id: "deniz_tek", name: "Deniz Teknolojisi Mühendisliği", icon: "🌊" },
+  { id: "mimar", name: "Mimar", icon: "🏛️" },
+  { id: "matematikci", name: "Matematikçi / Akademisyen", icon: "📐" },
+  { id: "fizikci", name: "Fizikçi / Araştırmacı", icon: "⚛️" },
+  { id: "kimyager", name: "Kimyager / Kimya Mühendisi", icon: "🧪" },
+  { id: "molekuler", name: "Moleküler Biyoloji ve Genetik", icon: "🧬" },
+  { id: "sivrisinek_entomoloji", name: "Vektör & Sivrisinek Yetiştiriciliği / Entomoloji", icon: "🦟" }
+];
+
+const DEFAULT_STICKERS = [
+  { id: "s1", emoji: "🔥", label: "Alev Modu" },
+  { id: "s2", emoji: "🧠", label: "Odak Şampiyonu" },
+  { id: "s3", emoji: "📐", label: "Trigonometri Kahramanı" },
+  { id: "s4", emoji: "⚛️", label: "İvme Ustası" },
+  { id: "s5", emoji: "🧪", label: "Denge Kaşifi" },
+  { id: "s6", emoji: "🧬", label: "DNA Dedektifi" },
+  { id: "s7", emoji: "✈️", label: "Gökyüzü Hedefi" },
+  { id: "s8", emoji: "🏆", label: "Hedefe Yürüyen" }
+];
+
+const MEMES = [
+  { tag: "TYT & AYT", title: "TYT hızı ile AYT derinliği dengesi", body: "TYT'de süreye karşı yarışırken AYT'de her adımın mantığını oturtmak; akşam 1 saatlik hediye eğlenceye gelince tüm yorgunluğu siler." },
+  { tag: "MATEMATİK", title: "Belirsiz integralde +c detayı", body: "İntegrali doğru alıp '+c' koymayı unutan öğrenci: 'Sabit sayı zaten sıfırdı, sorun yok herhalde...'" },
+  { tag: "FİZİK", title: "Sürtünmesiz ortam hayali", body: "Soru yazarı: 'Sürtünmeler önemsizdir.' Gerçek hayat: 'Her yerde rüzgar ve sürtünme var.'" },
+  { tag: "MSÜ & HHO", title: "Disiplin ve odak rutini", body: "Küçük günlük hedefler ve düzenli tekrarlar, sınav sabahı zihnin en sakin halini hazırlar." }
+];
+
+const TYT_TOPICS = {
+  matematik: [
+    "Temel Kavramlar & Sayılar", "Üslü ve Köklü İfadeler", "Denklemler & Eşitsizlikler",
+    "Problemler (Sayı-Kesir-Yaş-Hız)", "Kümeler & Mantık", "Fonksiyonlar (Temel)",
+    "Permütasyon - Kombinasyon - Olasılık", "Üçgenler & Çokgenler"
+  ],
+  fen: [
+    "Fizik: Madde, Hareket, Kuvvet ve Enerji", "Kimya: Atom, Periyodik Sistem, Kimyasal Türler",
+    "Biyoloji: Hücre, Canlıların Temel Bileşenleri, Kalıtım", "TYT Fen Karma Deneme & Hata Analizi"
+  ]
+};
+
+const AYT_TOPICS = {
+  matematik: [
+    "Fonksiyonlarda Uygulamalar", "Polinomlar", "İkinci Dereceden Denklemler",
+    "Trigonometri", "Logaritma", "Diziler", "Limit ve Süreklilik",
+    "Türev Alma ve Uygulamaları", "Belirli ve Belirsiz İntegral", "Analitik Geometri"
+  ],
+  fizik: [
+    "Vektörler ve Bağıl Hareket", "Newton'un Hareket Yasaları", "İki Boyutta Sabit İvmeli Hareket (Atışlar)",
+    "İş, Güç ve Enerji", "İtme ve Çizgisel Momentum", "Tork ve Denge",
+    "Elektriksel Kuvvet ve Alan", "Elektriksel Potansiyel ve Sığa", "Manyetizma ve İndüksiyon",
+    "Düzgün Çembersel Hareket", "Basit Harmonik Hareket", "Dalga Mekaniği", "Atom Fiziği ve Radyoaktivite"
+  ],
+  kimya: [
+    "Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler ve Çözünürlük",
+    "Kimyasal Tepkimelerde Enerji", "Kimyasal Tepkimelerde Hız", "Kimyasal Denge",
+    "Sulu Çözeltilerde Asit-Baz Dengesi", "Elektrokimya (Piller ve Elektroliz)", "Organik Kimyaya Giriş ve Hidrokarbonlar"
+  ],
+  biyoloji: [
+    "Sinir Sistemi ve Endokrin Sistem", "Duyu Organları", "Destek ve Hareket Sistemi",
+    "Sindirim, Dolaşım ve Bağışıklık Sistemi", "Solunum ve Üriner Sistem", "Üreme Sistemi ve Embriyonik Gelişim",
+    "Komünite ve Popülasyon Ekolojisi", "Genden Proteine (Protein Sentezi)", "Canlılarda Enerji Dönüşümleri", "Bitki Biyolojisi"
+  ]
+};
+
+const DEFAULT_FORMULAS = {
+  matematik: {
+    title: "📐 Matematik Formülleri (TYT & AYT Detaylı)",
+    rows: [
+      { topic: "Trigonometri", sub: "Temel Özdeşlik", formula: "sin²x + cos²x = 1  |  1 + tan²x = sec²x" },
+      { topic: "Trigonometri", sub: "Toplam-Fark & Yarım Açı", formula: "sin(a±b) = sin a·cos b ± cos a·sin b  |  sin(2x) = 2·sin x·cos x" },
+      { topic: "Logaritma", sub: "Temel Kurallar", formula: "log_a(x·y) = log_a x + log_a y  |  log_a(xⁿ) = n·log_a x" },
+      { topic: "Diziler", sub: "Aritmetik & Geometrik", formula: "aₙ = a₁ + (n - 1)·d  |  aₙ = a₁ · rⁿ⁻¹" },
+      { topic: "Türev", sub: "Temel Türev ve Zincir", formula: "(xⁿ)' = n·xⁿ⁻¹  |  dy/dx = (dy/du)·(du/dx)" },
+      { topic: "İntegral", sub: "Belirsiz ve Belirli İntegral", formula: "∫ xⁿ dx = xⁿ⁺¹/(n+1) + c  |  ∫_a^b f(x) dx = F(b) - F(a)" },
+      { topic: "Analitik Geometri", sub: "Uzaklık, Eğim, Doğruya Uzaklık", formula: "|AB| = √[(x₂-x₁)² + (y₂-y₁)²]  |  d = |ax₀ + by₀ + c| / √(a² + b²)" }
+    ]
+  },
+  fizik: {
+    title: "⚛️ Fizik Bağıntıları (TYT & AYT Detaylı)",
+    rows: [
+      { topic: "Hareket ve Atışlar", sub: "Sabit İvmeli & Atış", formula: "x = v₀t + ½at², v = v₀ + at  |  h_max = v₀² / (2g)" },
+      { topic: "Newton & Momentum", sub: "Temel Yasa ve İtme", formula: "F_net = m·a  |  I = F·Δt = ΔP = m·Δv" },
+      { topic: "Elektrik ve Sığa", sub: "Coulomb, Potansiyel, Sığaç", formula: "F = k·(q₁·q₂)/d²  |  Q = C·V, C = ε₀·(A/d)" },
+      { topic: "Çembersel & Harmonik", sub: "Merkezcil ve Periyot", formula: "F_m = m·v²/r = m·ω²·r  |  T_yay = 2π√(m/k), T_basit = 2π√(L/g)" },
+      { topic: "Modern Fizik", sub: "Foton Enerjisi", formula: "E_foton = h·f = h·c / λ" }
+    ]
+  },
+  kimya: {
+    title: "🧪 Kimya Bağıntıları (TYT & AYT Detaylı)",
+    rows: [
+      { topic: "Gazlar", sub: "İdeal Gaz Denklemi", formula: "P · V = n · R · T" },
+      { topic: "Sıvı Çözeltiler", sub: "Molarite ve Seyreltme", formula: "M = n / V(L)  |  M₁·V₁ = M₂·V₂" },
+      { topic: "Termokimya & Hız", sub: "Entalpi ve Hız Bağıntısı", formula: "ΔH° = ΣH°_ürün - ΣH°_giren  |  r = k·[A]ᵐ·[B]ⁿ" },
+      { topic: "Denge, Asit-Baz, Pil", sub: "K_c, pH, E°_pil", formula: "K_c = [Ürün]^üst / [Giren]^üst  |  pH = -log[H⁺]  |  E°_pil = E°_yüks + E°_ind" }
+    ]
+  },
+  biyoloji: {
+    title: "🧬 Biyoloji Temel Kuralları (TYT & AYT Detaylı)",
+    rows: [
+      { topic: "Sinir & Endokrin", sub: "İmpuls ve Kan Şekeri", formula: "Polarizasyon → Depolarizasyon → Repolarizasyon  |  İnsülin / Glukagon" },
+      { topic: "Sistemler", sub: "Dolaşım, Solunum, Üriner", formula: "HbO₂ ile O₂ taşıma  |  Nefron: Süzülme → Geri Emilim → Salgılama" },
+      { topic: "Genden Proteine", sub: "Santral Doğma", formula: "DNA → (Replikasyon/Transkripsiyon) → mRNA → (Translasyon) → Protein" },
+      { topic: "Enerji Dönüşümleri", sub: "Fotosentez & Solunum", formula: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂  |  C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP" }
+    ]
+  }
+};
+
+const BONUSES = [
+  "Çıkmış Sorulardan 15 Yeni Nesil Soru Çöz",
+  "Bugünkü Konulardan Küçük Formül/Kavram Özeti Çıkar",
+  "Yanlış Yaptığın 10 Soruyu Çözümleriyle Tekrar Et",
+  "25 Dakika Kesintisiz Odak Seansı Tamamla",
+  "Gelecek Haftanın İlk Konusuna 15 Dakika Göz At"
+];
+
+const DEFAULT_SHOP = [
+  { id: "tea", category: "Mola & Dinlenme", name: "🍵 Bitki Çayı / Kahve Molası", cost: 20 },
+  { id: "nap", category: "Mola & Dinlenme", name: "😴 20 dk Güç Uykusu / Göz Dinlendirme", cost: 25 },
+  { id: "series", category: "Eğlence & Oyun", name: "🎬 1 Bölüm Dizi / Belgesel", cost: 45 },
+  { id: "game", category: "Eğlence & Oyun", name: "🎮 45 dk Serbest Oyun Zamanı", cost: 60 },
+  { id: "music", category: "Eğlence & Oyun", name: "🎧 30 dk Müzik & Rahatlama", cost: 20 },
+  { id: "walk", category: "Sosyal & Dışarı", name: "🌿 25 dk Açık Hava Yürüyüşü", cost: 30 },
+  { id: "friend", category: "Sosyal & Dışarı", name: "🗣️ Arkadaşla Kısa Sohbet Molası", cost: 25 },
+  { id: "summary", category: "Çalışma Desteği", name: "📘 Özel Formül Özeti Hazırlama Hakkı", cost: 35 },
+  { id: "mock", category: "Çalışma Desteği", name: "📝 Branş Denemesi Analiz Molası", cost: 40 }
+];
+
+function createTrackData(trackType) {
+  return {
+    currentDay: 1,
+    completedDays: [],
+    claimedBonuses: [],
+    customDays: {}
+  };
+}
+
+function createInitialState() {
+  return {
+    profileCompleted: false,
+    profile: {
+      gender: "Kadın",
+      age: 17,
+      careerId: "doktor",
+      university: "",
+      msuGoal: ""
+    },
+    activeTrack: "ayt",
+    tracks: {
+      tyt: createTrackData("tyt"),
+      ayt: createTrackData("ayt")
+    },
+    xp: 0,
+    gold: 0,
+    inventory: [],
+    soundOn: true,
+    pinnedStickers: ["s1", "s8"],
+    stickers: DEFAULT_STICKERS.map(s => ({ ...s })),
+    settings: {
+      dailyHours: 7.5,
+      dailyQuestions: 125,
+      pomoMins: 25
+    },
+    shopItems: DEFAULT_SHOP.map(x => ({ ...x })),
+    formulas: JSON.parse(JSON.stringify(DEFAULT_FORMULAS))
+  };
+}
+
+let state = JSON.parse(localStorage.getItem("tyt_ayt_birlesik_v7") || "null") || createInitialState();
+if (!state.profile) state.profile = { gender: "Kadın", age: 17, careerId: "doktor", university: "", msuGoal: "" };
+if (!state.tracks) state.tracks = { tyt: createTrackData("tyt"), ayt: createTrackData("ayt") };
+if (!state.activeTrack) state.activeTrack = "ayt";
+if (!state.settings) state.settings = { dailyHours: 7.5, dailyQuestions: 125, pomoMins: 25 };
+if (!state.shopItems) state.shopItems = DEFAULT_SHOP.map(x => ({ ...x }));
+if (!state.formulas) state.formulas = JSON.parse(JSON.stringify(DEFAULT_FORMULAS));
+if (!state.stickers) state.stickers = DEFAULT_STICKERS.map(s => ({ ...s }));
+if (!state.pinnedStickers) state.pinnedStickers = ["s1"];
+
+let activeFormulaFilter = "all";
+let activeShopCategory = "Tümü";
+let timerSeconds = (state.settings.pomoMins || 25) * 60;
+let timerInterval = null;
+
+function getCurrentTrack() {
+  return state.tracks[state.activeTrack] || state.tracks.ayt;
+}
+
+function getSelectedCareer() {
+  return CAREERS.find(c => c.id === state.profile.careerId) || CAREERS[0];
+}
+
+function getFinalTargetDisplay() {
+  const career = getSelectedCareer();
+  if (state.profile.msuGoal) {
+    const icon = state.profile.msuGoal.includes("Hava") ? "✈️" : state.profile.msuGoal.includes("Deniz") ? "⚓" : "🎖️";
+    return { icon, label: state.profile.msuGoal };
+  }
+  return { icon: career.icon, label: career.name };
+}
+
+function saveState() {
+  localStorage.setItem("tyt_ayt_birlesik_v7", JSON.stringify(state));
+}
+
+function playTone(type) {
+  if (!state.soundOn) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    if (type === "win") {
+      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+      osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+      osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+    } else {
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.08);
+    }
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.35);
+  } catch (e) {}
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({ length: 75 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 100,
+    w: 6 + Math.random() * 6,
+    h: 10 + Math.random() * 8,
+    vy: 2.5 + Math.random() * 4,
+    vx: -2 + Math.random() * 4,
+    color: ["#38bdf8", "#22c55e", "#facc15", "#a855f7", "#14b8a6"][Math.floor(Math.random() * 5)]
+  }));
+  let frames = 0;
+  function tick() {
+    frames++;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+    });
+    if (frames < 85) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  tick();
+}
+
+function populateCareerSelect() {
+  const sel = document.getElementById("profCareer");
+  sel.innerHTML = CAREERS.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join("");
+}
+
+function openProfileModal() {
+  document.getElementById("profGender").value = state.profile.gender || "Kadın";
+  document.getElementById("profAge").value = state.profile.age || 17;
+  document.getElementById("profCareer").value = state.profile.careerId || "doktor";
+  document.getElementById("profUni").value = state.profile.university || "";
+  document.getElementById("profileModal").classList.remove("hidden");
+}
+
+function renderTimer() {
+  const mins = Math.floor(timerSeconds / 60);
+  const secs = timerSeconds % 60;
+  document.getElementById("timerDisplay").textContent =
+    `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function buildDefaultDay(day, trackKey) {
+  const idx = day - 1;
+  const weekdayName = WEEKDAYS[idx % 7];
+  const defaultRest = weekdayName === "Pazar";
+
+  if (trackKey === "tyt") {
+    const tytMat = TYT_TOPICS.matematik[idx % TYT_TOPICS.matematik.length];
+    const tytFen = TYT_TOPICS.fen[idx % TYT_TOPICS.fen.length];
+    if (defaultRest) {
+      return {
+        isRestDay: true,
+        eveningStart: "19:30",
+        eveningEnd: "20:30",
+        eveningFun: "1 Saatlik Hediye Eğlence — İstediğini Yap!",
+        eveningDone: false,
+        slots: [
+          { start: "10:30", end: "11:30", task: `TYT Hafif Tekrar: ${tytMat} & ${tytFen}`, goal: "1 Saat Tekrar", done: false },
+          { start: "16:00", end: "17:30", task: "Açık hava yürüyüşü ve zihin dinlendirme", goal: "Serbest Dinlenme", done: false }
+        ]
+      };
+    }
+    return {
+      isRestDay: false,
+      eveningStart: "19:30",
+      eveningEnd: "20:30",
+      eveningFun: "1 Saatlik Hediye Eğlence — İstediğini Yap!",
+      eveningDone: false,
+      slots: [
+        { start: "09:00", end: "11:15", task: `TYT Matematik — ${tytMat} (Konu + 50 Soru)`, goal: "2.25 Saat", done: false },
+        { start: "11:30", end: "13:15", task: `TYT Fen — ${tytFen} (Konu + 35 Soru)`, goal: "1.75 Saat", done: false },
+        { start: "14:15", end: "16:00", task: "TYT Hız & Problem / Deneme Analizi", goal: "1.75 Saat", done: false },
+        { start: "16:15", end: "17:45", task: "Yanlış Soru Defteri & Günlük Özet", goal: "1.5 Saat", done: false }
+      ]
+    };
+  }
+
+  const matTopic = AYT_TOPICS.matematik[idx % AYT_TOPICS.matematik.length];
+  const fizTopic = AYT_TOPICS.fizik[idx % AYT_TOPICS.fizik.length];
+  const kimTopic = AYT_TOPICS.kimya[idx % AYT_TOPICS.kimya.length];
+  const bioTopic = AYT_TOPICS.biyoloji[idx % AYT_TOPICS.biyoloji.length];
+
+  if (defaultRest) {
+    return {
+      isRestDay: true,
+      eveningStart: "19:30",
+      eveningEnd: "20:30",
+      eveningFun: "1 Saatlik Hediye Eğlence — İstediğini Yap!",
+      eveningDone: false,
+      slots: [
+        { start: "10:30", end: "11:30", task: `AYT Hafif Tekrar: ${matTopic} & ${fizTopic} özet kartları`, goal: "1 Saat Tekrar", done: false },
+        { start: "16:00", end: "17:30", task: "Açık hava yürüyüşü ve zihin dinlendirme", goal: "Serbest Dinlenme", done: false }
+      ]
+    };
+  }
+
+  return {
+    isRestDay: false,
+    eveningStart: "19:30",
+    eveningEnd: "20:30",
+    eveningFun: "1 Saatlik Hediye Eğlence — İstediğini Yap!",
+    eveningDone: false,
+    slots: [
+      { start: "09:00", end: "11:00", task: `AYT Matematik — ${matTopic} (Konu + 45 Soru)`, goal: "2 Saat", done: false },
+      { start: "11:15", end: "13:00", task: `AYT Fizik — ${fizTopic} (Konu + 30 Soru)`, goal: "1.75 Saat", done: false },
+      { start: "14:00", end: "15:30", task: `AYT Kimya — ${kimTopic} (Konu + 25 Soru)`, goal: "1.5 Saat", done: false },
+      { start: "15:45", end: "17:15", task: `AYT Biyoloji — ${bioTopic} (Konu + 25 Soru)`, goal: "1.5 Saat", done: false },
+      { start: "18:00", end: "19:00", task: `Günlük Tekrar & Yanlış Analizi (${matTopic} / ${fizTopic})`, goal: "1 Saat Tekrar", done: false }
+    ]
+  };
+}
+
+function getDayData(day) {
+  const tr = getCurrentTrack();
+  if (!tr.customDays[day]) {
+    tr.customDays[day] = buildDefaultDay(day, state.activeTrack);
+  }
+  const d = tr.customDays[day];
+  if (!d.eveningStart) d.eveningStart = "19:30";
+  if (!d.eveningEnd) d.eveningEnd = "20:30";
+  if (d.eveningFun === undefined) d.eveningFun = "1 Saatlik Hediye Eğlence — İstediğini Yap!";
+  return d;
+}
+
+function renderFunSection() {
+  const sGrid = document.getElementById("stickerGrid");
+  sGrid.innerHTML = "";
+  state.stickers.forEach(st => {
+    const pinned = state.pinnedStickers.includes(st.id);
+    const div = document.createElement("div");
+    div.className = "sticker-card" + (pinned ? " pinned" : "");
+    div.innerHTML = `
+      <div style="font-size:2rem; margin-bottom:4px;">${st.emoji}</div>
+      <div style="font-weight:700; font-size:0.84rem; margin-bottom:6px;">${st.label}</div>
+      <button class="btn ${pinned ? "btn-success" : "btn-secondary"}" style="padding:4px 8px; font-size:0.76rem; width:100%;">
+        ${pinned ? "Seçili ✓" : "Sticker Seç"}
+      </button>
+    `;
+    div.querySelector("button").onclick = () => {
+      if (pinned) {
+        state.pinnedStickers = state.pinnedStickers.filter(x => x !== st.id);
+      } else {
+        state.pinnedStickers.push(st.id);
+      }
+      playTone("coin");
+      saveState();
+      render();
+    };
+    sGrid.appendChild(div);
+  });
+
+  const mGrid = document.getElementById("memeGrid");
+  mGrid.innerHTML = MEMES.map(m => `
+    <div class="meme-card">
+      <span class="shop-cat-badge">${m.tag}</span>
+      <div style="font-weight:800; font-size:0.92rem; margin-bottom:4px;">${m.title}</div>
+      <div class="muted" style="font-size:0.84rem;">${m.body}</div>
+    </div>
+  `).join("");
+}
+
+function renderFormulas(filter = activeFormulaFilter) {
+  activeFormulaFilter = filter;
+  const map = { all: "fAll", matematik: "fMat", fizik: "fFiz", kimya: "fKim", biyoloji: "fBio" };
+  Object.entries(map).forEach(([k, id]) => {
+    const el = document.getElementById(id);
+    if (el) el.className = k === filter ? "btn" : "btn btn-secondary";
+  });
+
+  const container = document.getElementById("formulasContainer");
+  container.innerHTML = "";
+  const keys = filter === "all" ? ["matematik", "fizik", "kimya", "biyoloji"] : [filter];
+  keys.forEach(key => {
+    const sec = state.formulas[key];
+    if (!sec) return;
+    const div = document.createElement("div");
+    div.style.marginBottom = "20px";
+    div.innerHTML = `
+      <h3 style="margin:0 0 6px;">${sec.title}</h3>
+      <table class="formula-table">
+        <thead>
+          <tr><th>Konu</th><th>Alt Konu / Kavram</th><th>Formül / Kural</th></tr>
+        </thead>
+        <tbody>
+          ${sec.rows.map(r => `
+            <tr>
+              <td><strong>${r.topic}</strong></td>
+              <td>${r.sub}</td>
+              <td><span class="formula-code">${r.formula}</span></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function renderShopCategoryButtons() {
+  const cats = ["Tümü", "Mola & Dinlenme", "Eğlence & Oyun", "Sosyal & Dışarı", "Çalışma Desteği"];
+  const wrap = document.getElementById("shopCategoryFilter");
+  wrap.innerHTML = "";
+  cats.forEach(cat => {
+    const b = document.createElement("button");
+    b.className = cat === activeShopCategory ? "btn" : "btn btn-secondary";
+    b.style.padding = "4px 9px";
+    b.style.fontSize = "0.76rem";
+    b.textContent = cat;
+    b.onclick = () => {
+      activeShopCategory = cat;
+      render();
+    };
+    wrap.appendChild(b);
+  });
+}
+
+function render() {
+  const tr = getCurrentTrack();
+  const career = getSelectedCareer();
+  const finalTarget = getFinalTargetDisplay();
+  const uniText = state.profile.university ? state.profile.university : "Hedef üniversite belirtilmedi";
+  const chosenEmojis = state.stickers
+    .filter(s => state.pinnedStickers.includes(s.id))
+    .map(s => s.emoji)
+    .join(" ");
+
+  document.getElementById("trackTytBtn").classList.toggle("active", state.activeTrack === "tyt");
+  document.getElementById("trackAytBtn").classList.toggle("active", state.activeTrack === "ayt");
+  document.getElementById("tytBadgeCount").textContent = `${state.tracks.tyt.completedDays.length}/90`;
+  document.getElementById("aytBadgeCount").textContent = `${state.tracks.ayt.completedDays.length}/90`;
+
+  document.getElementById("profilePill").textContent =
+    `👤 ${state.profile.gender}, ${state.profile.age} Yaş ${chosenEmojis ? "• " + chosenEmojis : ""}`;
+  document.getElementById("goalCareerIcon").textContent = finalTarget.icon;
+  document.getElementById("goalCareerText").textContent = `Seçilen Hedef: ${career.name}`;
+  document.getElementById("goalUniText").textContent = `Hedef Üniversite: ${uniText}`;
+  document.getElementById("goalFinalBadge").textContent = `🏁 90. Adım: ${finalTarget.icon} ${finalTarget.label}`;
+  document.getElementById("mapLegendText").textContent =
+    `Yeşil: Tamamlandı • Kesikli çerçeve: Dinlenme Günü • 90. Adım (${finalTarget.icon} ${finalTarget.label}): Final Simgesi`;
+
+  const msuNote = state.profile.msuGoal
+    ? `${state.profile.msuGoal} hedefi aktif; odak, süre ve düzenli tekrar öncelikli planlandı.`
+    : `${career.name} (${uniText}) hedefine göre düzenli soru ve konu tekrarı öneriliyor.`;
+  document.getElementById("profileAnalysisBox").innerHTML =
+    `<strong>📊 Kişisel Analiz (${state.profile.gender}, ${state.profile.age} yaş):</strong> ${msuNote}`;
+
+  document.getElementById("msuGoalSelect").value = state.profile.msuGoal || "";
+  document.getElementById("msuStatusPill").textContent = state.profile.msuGoal ? `Aktif: ${state.profile.msuGoal}` : "MSÜ Hedefi: Seçilmedi";
+
+  const day = tr.currentDay;
+  const idx = day - 1;
+  const weekdayName = WEEKDAYS[idx % 7];
+  const dayObj = getDayData(day);
+  const trackLabel = state.activeTrack === "tyt" ? "TYT Sayısal" : "AYT Sayısal";
+
+  const stepsDone = tr.completedDays.length;
+  const level = Math.floor(state.xp / 100) + 1;
+
+  document.getElementById("stepStat").textContent = `${stepsDone} / ${TOTAL_DAYS}`;
+  document.getElementById("levelStat").textContent = level;
+  document.getElementById("xpStat").textContent = state.xp;
+  document.getElementById("goldStat").textContent = state.gold;
+  document.getElementById("soundToggle").textContent = state.soundOn ? "🔊 Ses: Açık" : "🔇 Ses: Kapalı";
+
+  document.getElementById("varDailyHours").value = state.settings.dailyHours;
+  document.getElementById("varDailyQuestions").value = state.settings.dailyQuestions;
+  document.getElementById("varPomoMins").value = state.settings.pomoMins;
+
+  document.getElementById("kpiHours").textContent = `${state.settings.dailyHours} Saat`;
+  document.getElementById("kpiQuestions").textContent = `${state.settings.dailyQuestions} Soru`;
+  const doneSlotsCount = dayObj.slots.filter(s => s.done).length;
+  document.getElementById("kpiSlots").textContent = `${doneSlotsCount} / ${dayObj.slots.length}`;
+
+  document.getElementById("dayTitle").textContent = `${trackLabel} • Gün ${day} — ${weekdayName}`;
+  document.getElementById("dayBadge").textContent = dayObj.isRestDay ? "🌿 Dinlenme Günü (İsteğe Bağlı Düzenlenebilir)" : `⚡ ${trackLabel} Çalışma Günü`;
+
+  document.getElementById("progressBar").style.width = `${(stepsDone / TOTAL_DAYS) * 100}%`;
+  document.getElementById("progressText").textContent =
+    `${finalTarget.icon} ${finalTarget.label} hedefine kalan adım: ${TOTAL_DAYS - stepsDone} (${Math.round((stepsDone / TOTAL_DAYS) * 100)}%)`;
+
+  const storyBox = document.getElementById("storyBox");
+  storyBox.classList.toggle("rest-mode", !!dayObj.isRestDay);
+  document.getElementById("stageName").textContent = dayObj.isRestDay ? `${trackLabel} • Dinlenme Molası` : `${trackLabel} Hikaye Adımı ${day}`;
+  document.getElementById("storyText").textContent = dayObj.isRestDay
+    ? `${day}. gün (${weekdayName}): Zihnini toparlama günü. İstersen saatleri ve konuları aşağıdan kendi düzenine göre değiştirebilirsin.`
+    : `${day}. gün (${weekdayName}): ${finalTarget.label} yolunda istikrarlı bir adım daha atıyorsun.`;
+
+  const ul = document.getElementById("scheduleList");
+  ul.innerHTML = "";
+  dayObj.slots.forEach((slot, sIdx) => {
+    const li = document.createElement("li");
+    li.className = "sched-item" + (slot.done ? " done-slot" : "");
+    li.innerHTML = `
+      <input type="checkbox" ${slot.done ? "checked" : ""} title="Tamamlandı olarak işaretle">
+      <div class="time-pair">
+        <input type="time" value="${slot.start}" aria-label="Başlangıç saati">
+        <span>-</span>
+        <input type="time" value="${slot.end}" aria-label="Bitiş saati">
+      </div>
+      <input type="text" value="${(slot.task || "").replace(/"/g, '&quot;')}" aria-label="Konu veya görev">
+      <input type="text" value="${(slot.goal || "").replace(/"/g, '&quot;')}" aria-label="Hedef veya süre">
+      <button class="btn btn-secondary" title="Satırı Sil">✕</button>
+    `;
+
+    const chk = li.querySelector('input[type="checkbox"]');
+    const [startInp, endInp] = li.querySelectorAll('input[type="time"]');
+    const [taskInp, goalInp] = li.querySelectorAll('input[type="text"]');
+    const delBtn = li.querySelector("button");
+
+    chk.onchange = () => {
+      slot.done = chk.checked;
+      if (chk.checked) {
+        state.xp += 15;
+        playTone("coin");
+      }
+      saveState();
+      render();
+    };
+    startInp.onchange = () => { slot.start = startInp.value; saveState(); };
+    endInp.onchange = () => { slot.end = endInp.value; saveState(); };
+    taskInp.oninput = () => { slot.task = taskInp.value; saveState(); };
+    goalInp.oninput = () => { slot.goal = goalInp.value; saveState(); };
+    delBtn.onclick = () => {
+      dayObj.slots.splice(sIdx, 1);
+      saveState();
+      render();
+    };
+
+    ul.appendChild(li);
+  });
+
+  document.getElementById("eveningStartInput").value = dayObj.eveningStart;
+  document.getElementById("eveningEndInput").value = dayObj.eveningEnd;
+  document.getElementById("eveningFunInput").value = dayObj.eveningFun;
+  document.getElementById("eveningTimeBadge").textContent =
+    `${dayObj.eveningStart} - ${dayObj.eveningEnd} (1 Saat Hediye)`;
+  const evBtn = document.getElementById("eveningDoneBtn");
+  evBtn.className = dayObj.eveningDone ? "btn btn-success" : "btn";
+  evBtn.textContent = dayObj.eveningDone ? "1 Saat Eğlence Yapıldı ✓" : "1 Saat Eğlenceyi İşaretle";
+
+  document.getElementById("totalSummaryText").textContent =
+    `Bu günde ${dayObj.slots.length} çalışma dilimi var (${doneSlotsCount} tamamlandı) + 1 saat hediye eğlence.`;
+
+  const bonusClaimed = tr.claimedBonuses.includes(day);
+  document.getElementById("bonusText").textContent = BONUSES[idx % BONUSES.length];
+  document.getElementById("bonusReward").textContent = "Ödül: +15 Altın, +40 XP";
+  const bonusBtn = document.getElementById("claimBonusBtn");
+  bonusBtn.disabled = bonusClaimed;
+  bonusBtn.textContent = bonusClaimed ? "Alındı ✓" : "Bonusu Al";
+
+  const dayDone = tr.completedDays.includes(day);
+  const compBtn = document.getElementById("completeDayBtn");
+  compBtn.disabled = dayDone;
+  compBtn.textContent = dayDone ? "Bu Gün Tamamlandı ✓" : "Günü Tamamla (+1 Adım)";
+
+  const grid = document.getElementById("dayGrid");
+  grid.innerHTML = "";
+  for (let d = 1; d <= TOTAL_DAYS; d++) {
+    const b = document.createElement("button");
+    b.className = "day-btn";
+    const dObj = getDayData(d);
+    if (dObj.isRestDay) b.classList.add("rest-day");
+    if (tr.completedDays.includes(d)) b.classList.add("done");
+    if (d === tr.currentDay) b.classList.add("active");
+    b.textContent = d === TOTAL_DAYS ? `${finalTarget.icon} 90` : d;
+    b.onclick = () => { tr.currentDay = d; saveState(); render(); };
+    grid.appendChild(b);
+  }
+
+  renderShopCategoryButtons();
+  const shop = document.getElementById("shopList");
+  shop.innerHTML = "";
+  state.shopItems.forEach((item, idxItem) => {
+    if (activeShopCategory !== "Tümü" && item.category !== activeShopCategory) return;
+    const row = document.createElement("div");
+    row.className = "shop-item";
+    row.innerHTML = `
+      <div>
+        <span class="shop-cat-badge">${item.category || "Genel"}</span>
+        <div><strong>${item.name}</strong></div>
+        <div class="muted">🪙 ${item.cost} Altın</div>
+      </div>
+      <div style="display:flex; gap:4px;">
+        <button class="btn" ${state.gold < item.cost ? "disabled" : ""}>Al</button>
+        <button class="btn btn-danger" title="Ödülü Sil">✕</button>
+      </div>
+    `;
+    const [buyBtn, delShopBtn] = row.querySelectorAll("button");
+    buyBtn.onclick = () => {
+      if (state.gold >= item.cost) {
+        state.gold -= item.cost;
+        state.inventory.push(`${item.name} (${item.category || "Genel"})`);
+        playTone("coin");
+        saveState();
+        render();
+      }
+    };
+    delShopBtn.onclick = () => {
+      state.shopItems.splice(idxItem, 1);
+      saveState();
+      render();
+    };
+    shop.appendChild(row);
+  });
+
+  const inv = document.getElementById("inventoryList");
+  inv.innerHTML = state.inventory.length ? state.inventory.map(x => `<div>• ${x}</div>`).join("") : "Henüz ödül alınmadı.";
+
+  renderFunSection();
+}
+
+// TYT / AYT büyük sekme geçişi
+document.getElementById("trackTytBtn").onclick = () => {
+  state.activeTrack = "tyt";
+  saveState();
+  render();
+};
+document.getElementById("trackAytBtn").onclick = () => {
+  state.activeTrack = "ayt";
+  saveState();
+  render();
+};
+
+// MSÜ hedef uygulama
+document.getElementById("applyMsuBtn").onclick = () => {
+  state.profile.msuGoal = document.getElementById("msuGoalSelect").value;
+  playTone("coin");
+  saveState();
+  render();
+};
+
+// Akşam 1 saatlik hediye eğlence
+document.getElementById("eveningStartInput").onchange = e => {
+  getDayData(getCurrentTrack().currentDay).eveningStart = e.target.value;
+  saveState();
+  render();
+};
+document.getElementById("eveningEndInput").onchange = e => {
+  getDayData(getCurrentTrack().currentDay).eveningEnd = e.target.value;
+  saveState();
+  render();
+};
+document.getElementById("eveningFunInput").oninput = e => {
+  getDayData(getCurrentTrack().currentDay).eveningFun = e.target.value;
+  saveState();
+};
+document.getElementById("eveningDoneBtn").onclick = () => {
+  const dObj = getDayData(getCurrentTrack().currentDay);
+  dObj.eveningDone = !dObj.eveningDone;
+  if (dObj.eveningDone) {
+    state.xp += 20;
+    playTone("coin");
+  }
+  saveState();
+  render();
+};
+
+// Sticker ekleme
+document.getElementById("addStickerBtn").onclick = () => {
+  const emoji = document.getElementById("newStickerEmoji").value.trim() || "⭐";
+  const label = document.getElementById("newStickerLabel").value.trim();
+  if (!label) return;
+  const id = "st_" + Date.now();
+  state.stickers.push({ id, emoji, label });
+  state.pinnedStickers.push(id);
+  document.getElementById("newStickerEmoji").value = "";
+  document.getElementById("newStickerLabel").value = "";
+  saveState();
+  render();
+};
+
+// Profil kaydetme
+document.getElementById("editProfileBtn").onclick = openProfileModal;
+document.getElementById("saveProfileBtn").onclick = () => {
+  state.profile.gender = document.getElementById("profGender").value;
+  state.profile.age = parseInt(document.getElementById("profAge").value, 10) || 17;
+  state.profile.careerId = document.getElementById("profCareer").value || "doktor";
+  state.profile.university = document.getElementById("profUni").value.trim();
+  if (state.profile.careerId.startsWith("msu_")) {
+    const c = getSelectedCareer();
+    state.profile.msuGoal = c.name;
+  }
+  state.profileCompleted = true;
+  document.getElementById("profileModal").classList.add("hidden");
+  playTone("coin");
+  saveState();
+  render();
+};
+
+// Değişken ayarları
+document.getElementById("varDailyHours").onchange = e => {
+  state.settings.dailyHours = parseFloat(e.target.value) || 7.5;
+  saveState();
+  render();
+};
+document.getElementById("varDailyQuestions").onchange = e => {
+  state.settings.dailyQuestions = parseInt(e.target.value, 10) || 0;
+  saveState();
+  render();
+};
+document.getElementById("varPomoMins").onchange = e => {
+  const m = Math.max(5, Math.min(120, parseInt(e.target.value, 10) || 25));
+  state.settings.pomoMins = m;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerSeconds = m * 60;
+  renderTimer();
+  saveState();
+};
+
+// Zamanlayıcı
+document.getElementById("timerStartBtn").onclick = () => {
+  if (timerInterval) return;
+  timerInterval = setInterval(() => {
+    if (timerSeconds > 0) {
+      timerSeconds--;
+      renderTimer();
+    } else {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      state.xp += 25;
+      playTone("win");
+      saveState();
+      render();
+    }
+  }, 1000);
+};
+document.getElementById("timerPauseBtn").onclick = () => {
+  clearInterval(timerInterval);
+  timerInterval = null;
+};
+document.getElementById("timerResetBtn").onclick = () => {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerSeconds = (state.settings.pomoMins || 25) * 60;
+  renderTimer();
+};
+
+// Gün ve slot işlemleri
+document.getElementById("toggleRestBtn").onclick = () => {
+  const dObj = getDayData(getCurrentTrack().currentDay);
+  dObj.isRestDay = !dObj.isRestDay;
+  saveState();
+  render();
+};
+document.getElementById("addSlotBtn").onclick = () => {
+  const dObj = getDayData(getCurrentTrack().currentDay);
+  dObj.slots.push({
+    start: "19:00",
+    end: "19:30",
+    task: "Ek Çalışma / Soru Çözümü",
+    goal: "30 dk",
+    done: false
+  });
+  saveState();
+  render();
+};
+
+// Mağaza ekleme
+document.getElementById("addShopBtn").onclick = () => {
+  const category = document.getElementById("newShopCategory").value;
+  const name = document.getElementById("newShopName").value.trim();
+  const cost = parseInt(document.getElementById("newShopCost").value, 10) || 25;
+  if (!name) return;
+  state.shopItems.push({ id: "custom_" + Date.now(), category, name, cost });
+  document.getElementById("newShopName").value = "";
+  document.getElementById("newShopCost").value = "";
+  saveState();
+  render();
+};
+
+// Formül ekleme
+document.getElementById("addFormulaBtn").onclick = () => {
+  const subj = document.getElementById("newFormulaSubject").value;
+  const topic = document.getElementById("newFormulaTopic").value.trim();
+  const sub = document.getElementById("newFormulaSub").value.trim();
+  const formula = document.getElementById("newFormulaCode").value.trim();
+  if (!topic || !formula || !state.formulas[subj]) return;
+  state.formulas[subj].rows.push({ topic, sub: sub || "Genel", formula });
+  document.getElementById("newFormulaTopic").value = "";
+  document.getElementById("newFormulaSub").value = "";
+  document.getElementById("newFormulaCode").value = "";
+  saveState();
+  renderFormulas(activeFormulaFilter);
+};
+
+// Yedek dışa / içe aktar
+document.getElementById("exportJsonBtn").onclick = () => {
+  document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
+};
+document.getElementById("importJsonBtn").onclick = () => {
+  try {
+    const parsed = JSON.parse(document.getElementById("jsonBox").value);
+    if (parsed && typeof parsed === "object") {
+      state = { ...createInitialState(), ...parsed };
+      saveState();
+      renderFormulas(activeFormulaFilter);
+      render();
+    }
+  } catch (e) {}
+};
+
+// Yan sekme geçişi
+function setActiveTab(tabName) {
+  document.getElementById("gameSection").classList.toggle("hidden", tabName !== "game");
+  document.getElementById("funSection").classList.toggle("hidden", tabName !== "fun");
+  document.getElementById("formulasSection").classList.toggle("hidden", tabName !== "formulas");
+  document.getElementById("backupSection").classList.toggle("hidden", tabName !== "backup");
+
+  document.getElementById("tabGameBtn").classList.toggle("active", tabName === "game");
+  document.getElementById("tabFunBtn").classList.toggle("active", tabName === "fun");
+  document.getElementById("tabFormulasBtn").classList.toggle("active", tabName === "formulas");
+  document.getElementById("tabBackupBtn").classList.toggle("active", tabName === "backup");
+}
+document.getElementById("tabGameBtn").onclick = () => setActiveTab("game");
+document.getElementById("tabFunBtn").onclick = () => setActiveTab("fun");
+document.getElementById("tabFormulasBtn").onclick = () => setActiveTab("formulas");
+document.getElementById("tabBackupBtn").onclick = () => {
+  setActiveTab("backup");
+  document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
+};
+
+// Tasarımcı Modal
+document.getElementById("openDesignerBtn").onclick = () => {
+  document.getElementById("designerModal").classList.remove("hidden");
+};
+document.getElementById("closeDesignerBtn").onclick = () => {
+  document.getElementById("designerModal").classList.add("hidden");
+};
+document.getElementById("designerModal").onclick = e => {
+  if (e.target.id === "designerModal") document.getElementById("designerModal").classList.add("hidden");
+};
+
+document.getElementById("prevDay").onclick = () => {
+  const tr = getCurrentTrack();
+  if (tr.currentDay > 1) { tr.currentDay--; saveState(); render(); }
+};
+document.getElementById("nextDay").onclick = () => {
+  const tr = getCurrentTrack();
+  if (tr.currentDay < TOTAL_DAYS) { tr.currentDay++; saveState(); render(); }
+};
+document.getElementById("claimBonusBtn").onclick = () => {
+  const tr = getCurrentTrack();
+  const d = tr.currentDay;
+  if (!tr.claimedBonuses.includes(d)) {
+    tr.claimedBonuses.push(d);
+    state.gold += 15;
+    state.xp += 40;
+    playTone("coin");
+    launchConfetti();
+    saveState();
+    render();
+  }
+};
+document.getElementById("completeDayBtn").onclick = () => {
+  const tr = getCurrentTrack();
+  const d = tr.currentDay;
+  if (!tr.completedDays.includes(d)) {
+    tr.completedDays.push(d);
+    state.gold += 25;
+    state.xp += 100;
+    if (d < TOTAL_DAYS) tr.currentDay = d + 1;
+    playTone("win");
+    launchConfetti();
+    saveState();
+    render();
+  }
+};
+document.getElementById("soundToggle").onclick = () => {
+  state.soundOn = !state.soundOn;
+  saveState();
+  render();
+};
+document.getElementById("resetBtn").onclick = () => {
+  localStorage.removeItem("tyt_ayt_birlesik_v7");
+  clearInterval(timerInterval);
+  timerInterval = null;
+  state = createInitialState();
+  timerSeconds = state.settings.pomoMins * 60;
+  renderTimer();
+  renderFormulas("all");
+  render();
+  openProfileModal();
+};
+
+populateCareerSelect();
+renderTimer();
+renderFormulas("all");
+render();
+if (!state.profileCompleted) {
+  openProfileModal();
+}
+</script>
+</body>
+</html>
